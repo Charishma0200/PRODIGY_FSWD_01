@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Dashboard</title>
+</head>
+<body>
+  <h2>Welcome to Dashboard</h2>
+  <h3 id="userName"></h3>
+  <button onclick="logout()">Logout</button>
+
+  <script>
+    const user = JSON.parse(localStorage.getItem("user"));
+    if(!user) {
+      window.location.href = "/login.html"; 
+    } else {
+      document.getElementById("userName").innerText =' Hey, Shaik Charishma!';
+    }
+
+    function logout() {
+      localStorage.removeItem("user");
+      window.location.href = "/login.html";
+    }
+  </script>
+</body>
+</html>
